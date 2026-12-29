@@ -4,7 +4,38 @@
 
 Circuit is a fictional electronics business. This independent portfolio project follows products from procurement to delivery and sales across 2024 and 2025. All figures are simulated. They do not represent Samsung's performance.
 
-![Circuit supply chain dashboard cover](Samsung.Report/StaticResources/RegisteredResources/Scene0.png)
+## Samsung Bold dashboard previews
+
+These six Power BI captures use the Samsung Bold layout with original illustrations and synthetic 2024–2025 data. They show the public demo, so you can reproduce the figures without the tutorial files. Select a page to open its full-size image.
+
+[Executive](docs/synthetic/executive.png) · [Supplier](docs/synthetic/supplier.png) · [Production](docs/synthetic/production.png) · [Inventory](docs/synthetic/inventory.png) · [Shipment](docs/synthetic/shipment.png) · [Sales](docs/synthetic/sales.png)
+
+![Executive overview showing 45.10M in revenue, 12.61M in profit and 3,189 units in stock](docs/synthetic/executive.png)
+
+<details>
+<summary>View Supplier, Production, Inventory, Shipment and Sales</summary>
+
+### Supplier
+
+![Supplier costs, monthly purchase trends and lead times for 1,462 orders](docs/synthetic/supplier.png)
+
+### Production
+
+![Production yield, monthly defect rates and output by facility](docs/synthetic/production.png)
+
+### Inventory
+
+![Inventory levels, reorder points and stock exceptions by product](docs/synthetic/inventory.png)
+
+### Shipment
+
+![Delivery status, carrier performance and costs for 2,924 shipments](docs/synthetic/shipment.png)
+
+### Sales
+
+![Customer margins, monthly revenue and product profit](docs/synthetic/sales.png)
+
+</details>
 
 ## Walk through the seven dashboard pages
 
