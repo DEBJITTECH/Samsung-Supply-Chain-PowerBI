@@ -1,0 +1,140 @@
+// fact_inventory
+Stock Units = SUM(fact_inventory[stock_level])
+
+// fact_inventory
+Safety Units = SUM(fact_inventory[safety_stock_level])
+
+// fact_inventory
+Reorder Units = SUM(fact_inventory[reorder_point])
+
+// fact_inventory
+Current Stock Level = VAR d = MAX(fact_inventory[date_key]) RETURN IF(NOT ISBLANK(d),CALCULATE([Stock Units],fact_inventory[date_key]=d))
+
+// fact_inventory
+Total Safety Stock = VAR d = MAX(fact_inventory[date_key]) RETURN IF(NOT ISBLANK(d),CALCULATE([Safety Units],fact_inventory[date_key]=d))
+
+// fact_inventory
+Total Reorder Point = VAR d = MAX(fact_inventory[date_key]) RETURN IF(NOT ISBLANK(d),CALCULATE([Reorder Units],fact_inventory[date_key]=d))
+
+// fact_inventory
+Inventory Value = VAR d = MAX(fact_inventory[date_key]) RETURN IF(NOT ISBLANK(d),CALCULATE(SUMX(fact_inventory,fact_inventory[stock_level]*RELATED(dim_product[unit_cost])),fact_inventory[date_key]=d))
+
+// fact_inventory
+Understock = VAR d = MAX(fact_inventory[date_key]) RETURN IF(NOT ISBLANK(d),CALCULATE(COUNTROWS(FILTER(fact_inventory,fact_inventory[stock_level]<fact_inventory[safety_stock_level]))+0,fact_inventory[date_key]=d))
+
+// fact_inventory
+Overstock = VAR d = MAX(fact_inventory[date_key]) RETURN IF(NOT ISBLANK(d),CALCULATE(COUNTROWS(FILTER(fact_inventory,fact_inventory[stock_level]>fact_inventory[reorder_point]+fact_inventory[safety_stock_level]))+0,fact_inventory[date_key]=d))
+
+// fact_inventory
+Inventory Turnover = DIVIDE([Sales Cost],AVERAGEX(VALUES(fact_inventory[date_key]),[Inventory Value]))
+
+// fact_inventory
+Days of Inventory = DIVIDE(COUNTROWS(dim_date),[Inventory Turnover])
+
+// fact_inventory
+Stock Coverage Days = DIVIDE([Current Stock Level]*COUNTROWS(dim_date),[Total Quantity Sold])
+
+// fact_inventory
+Below Reorder = VAR d = MAX(fact_inventory[date_key]) RETURN COUNTROWS(FILTER(fact_inventory,fact_inventory[date_key]=d && fact_inventory[stock_level]<fact_inventory[reorder_point]))+0
+
+// fact_procurement
+Total Procurement Cost = SUM(fact_procurement[total_cost])
+
+// fact_procurement
+Total Order Quantity = SUM(fact_procurement[order_quantity])
+
+// fact_procurement
+Procurement Cost Growth MoM = VAR m = MAX(dim_date[month]) VAR y = MAX(dim_date[year]) VAR a = CALCULATE([Total Procurement Cost],FILTER(ALL(dim_date),dim_date[month]=m && dim_date[year]=y)) VAR b = CALCULATE([Total Procurement Cost],FILTER(ALL(dim_date),dim_date[month]=IF(m=1,12,m-1) && dim_date[year]=y-IF(m=1,1,0))) RETURN DIVIDE(a-b,b)
+
+// fact_procurement
+Average Unit Cost = AVERAGE(fact_procurement[unit_cost])
+
+// fact_procurement
+Avg Lead Time = AVERAGE(fact_procurement[lead_time_days])
+
+// fact_procurement
+Quality Score = AVERAGE(fact_procurement[quality_score])
+
+// fact_procurement
+Purchase Orders = COUNTROWS(fact_procurement)
+
+// fact_procurement
+Suppliers = DISTINCTCOUNT(fact_procurement[supplier_id])
+
+// fact_production
+Total Units Produced = SUM(fact_production[quantity_produced])
+
+// fact_production
+Total Defective Units = SUM(fact_production[defective_units])
+
+// fact_production
+Average Defect Rate % = AVERAGE(fact_production[defect_rate_pct])/100
+
+// fact_production
+Quality Yield % = 1-[Average Defect Rate %]
+
+// fact_production
+Production Efficiency = 1-DIVIDE([Total Defective Units],[Total Units Produced])
+
+// fact_production
+Production Growth MoM = VAR m = MAX(dim_date[month]) VAR y = MAX(dim_date[year]) VAR a = CALCULATE([Total Units Produced],FILTER(ALL(dim_date),dim_date[month]=m && dim_date[year]=y)) VAR b = CALCULATE([Total Units Produced],FILTER(ALL(dim_date),dim_date[month]=IF(m=1,12,m-1) && dim_date[year]=y-IF(m=1,1,0))) RETURN DIVIDE(a-b,b)
+
+// fact_sales
+Total Revenue = SUM(fact_sales[net_revenue])
+
+// fact_sales
+Total Profit = SUM(fact_sales[profit])
+
+// fact_sales
+Total Quantity Sold = SUM(fact_sales[quantity_sold])
+
+// fact_sales
+Sales Cost = SUM(fact_sales[total_cost])
+
+// fact_sales
+Discounts = SUM(fact_sales[discount_amount])
+
+// fact_sales
+Gross Revenue = SUM(fact_sales[gross_revenue])
+
+// fact_sales
+Profit Margin % = DIVIDE([Total Profit],[Total Revenue])
+
+// fact_sales
+Cost Ratio % = DIVIDE([Sales Cost],[Total Revenue])
+
+// fact_sales
+Discount Rate % = DIVIDE([Discounts],[Gross Revenue])
+
+// fact_sales
+Revenue Growth YoY = VAR y = MAX(dim_date[year]) VAR a = CALCULATE([Total Revenue],dim_date[year]=y) VAR b = CALCULATE([Total Revenue],dim_date[year]=y-1) RETURN DIVIDE(a-b,b)
+
+// fact_shipment
+Total Shipping Cost = SUM(fact_shipment[shipping_cost])
+
+// fact_shipment
+Quantity Shipped = SUM(fact_shipment[quantity])
+
+// fact_shipment
+Total Shipments = COUNTROWS(fact_shipment)
+
+// fact_shipment
+Delivered Shipments = CALCULATE([Total Shipments],fact_shipment[status]="Delivered")
+
+// fact_shipment
+Delayed Shipments = CALCULATE([Total Shipments],fact_shipment[status]="Delayed")
+
+// fact_shipment
+In Transit Shipments = CALCULATE([Total Shipments],fact_shipment[status]="In Transit")
+
+// fact_shipment
+Delivered Quantity = CALCULATE([Quantity Shipped],fact_shipment[status]="Delivered")
+
+// fact_shipment
+Delivered % = DIVIDE([Delivered Shipments],[Total Shipments])
+
+// fact_shipment
+Delayed % = DIVIDE([Delayed Shipments],[Total Shipments])
+
+// fact_shipment
+Transit Days = AVERAGEX(FILTER(fact_shipment,fact_shipment[status]="Delivered"),fact_shipment[delivery_date_key]-fact_shipment[ship_date_key])

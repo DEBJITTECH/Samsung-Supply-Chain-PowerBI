@@ -1,0 +1,28 @@
+{
+  "name": "Samsung",
+  "dataColors": [
+    "#B61D22",
+    "#235FDE",
+    "#F29C9D",
+    "#77BFCE",
+    "#E74A4B",
+    "#A0A4AC"
+  ],
+  "foreground": "#16171B",
+  "background": "#FFFFFF",
+  "tableAccent": "#235FDE",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Black"
+    },
+    "callout": {
+      "fontFace": "Arial Black"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold"
+    },
+    "label": {
+      "fontFace": "Segoe UI Semibold"
+    }
+  }
+}

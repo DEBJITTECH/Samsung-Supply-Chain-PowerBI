@@ -1,0 +1,14 @@
+**/.pbi/
+__pycache__/
+*.pyc
+*.abf
+*.pbix
+!Circuit_Demo.pbix
+*.pbit
+*.zip
+.env*
+*.pem
+*.key
+*.csv
+!demo_data/*.csv
+*.log

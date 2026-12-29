@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_cost
+1,Orbit Mini,Phone,310
+2,Orbit Pro,Phone,527
+3,Orbit Max,Phone,617
+4,Vista 50,TV,329
+5,Vista 65,TV,635
+6,Slate Air,Tablet,179
+7,Slate Plus,Tablet,373
+8,Pulse Watch,Wearable,127
+9,Pulse Fit,Wearable,111
+10,Arctic Twin,Appliance,786
+11,Echo Wash,Appliance,593
+12,Echo Dry,Appliance,415

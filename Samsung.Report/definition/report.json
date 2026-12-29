@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU06",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Samsung.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "visual": "1.8.91",
+        "report": "2.0.91",
+        "page": "1.3.91"
+      }
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU06",
+          "path": "BaseThemes/CY24SU06.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Scene0.png",
+          "path": "Scene0.png",
+          "type": "Image"
+        },
+        {
+          "name": "Scene1.png",
+          "path": "Scene1.png",
+          "type": "Image"
+        },
+        {
+          "name": "Scene2.png",
+          "path": "Scene2.png",
+          "type": "Image"
+        },
+        {
+          "name": "Scene3.png",
+          "path": "Scene3.png",
+          "type": "Image"
+        },
+        {
+          "name": "Scene4.png",
+          "path": "Scene4.png",
+          "type": "Image"
+        },
+        {
+          "name": "Scene5.png",
+          "path": "Scene5.png",
+          "type": "Image"
+        },
+        {
+          "name": "Scene6.png",
+          "path": "Scene6.png",
+          "type": "Image"
+        },
+        {
+          "name": "Samsung.json",
+          "path": "Samsung.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  }
+}
