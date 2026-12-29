@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Segoe UI,Arial,sans-serif" role="img">
+<title>Echo Dry stock by hub on 31 December 2025</title>
+<rect width="960" height="330" rx="16" fill="#DCE9FF"/>
+<rect x="14" y="14" width="932" height="302" rx="12" fill="white"/>
+<path d="M14 26 Q14 14 26 14 H934 Q946 14 946 26 V86 H14Z" fill="#1428A0"/>
+<g fill="white" font-weight="800"><text x="40" y="60" font-size="26">Echo Dry  /  Stock by hub</text><text x="919" y="56" font-size="16" text-anchor="end">SAMSUNG STUDY  /  31 DEC 2025</text></g>
+<g font-size="16" font-weight="700" fill="#334D75" text-anchor="middle"><text x="320" y="119">Safety · 35</text><text x="500" y="119">Reorder · 80</text></g>
+<g transform="translate(0 140)"><rect x="180" width="600" height="24" rx="6" fill="#EAF2FF"/><rect x="180" width="556" height="24" rx="6" fill="#488AF0"/><g fill="#071E46" font-size="20" font-weight="700"><text x="40" y="19">North Hub</text><text x="915" y="19" text-anchor="end">139 units</text></g></g>
+<g transform="translate(0 192)"><rect x="180" width="600" height="24" rx="6" fill="#EAF2FF"/><rect x="180" width="124" height="24" rx="6" fill="#1428A0"/><g fill="#071E46" font-size="20" font-weight="700"><text x="40" y="19">South Hub</text><text x="915" y="19" text-anchor="end">31 units</text></g></g>
+<g transform="translate(0 244)"><rect x="180" width="600" height="24" rx="6" fill="#EAF2FF"/><rect x="180" width="452" height="24" rx="6" fill="#488AF0"/><g fill="#071E46" font-size="20" font-weight="700"><text x="40" y="19">East Hub</text><text x="915" y="19" text-anchor="end">113 units</text></g></g>
+<path d="M320 127V276 M500 127V276" stroke="#071E46" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="40" y="301" fill="#1428A0" font-weight="700" font-size="17">South Hub needs 4 more units to reach its safety level.</text>
+</svg>

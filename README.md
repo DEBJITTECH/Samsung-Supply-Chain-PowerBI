@@ -1,4 +1,4 @@
-# Circuit | Supply chain and logistics in Power BI
+# Samsung supply chain and logistics | Power BI case study
 
 [Download the Power BI demo](https://github.com/DEBJITTECH/Samsung-Supply-Chain-PowerBI/raw/refs/heads/main/Circuit_Demo.pbix) · [Explore the 47 DAX measures](Measures.dax) · [Inspect the synthetic data](demo_data/)
 
@@ -6,13 +6,37 @@ Circuit is a fictional electronics business. This independent portfolio project 
 
 ![Circuit supply chain dashboard cover](Samsung.Report/StaticResources/RegisteredResources/Scene0.png)
 
+## Walk through the seven dashboard pages
+
+Open the [Power BI demo](Circuit_Demo.pbix) and clear any selections. The examples use the full 2024–2025 demo period. Start with **Executive** to see the business totals, then use the other tabs to investigate a specific question.
+
+| Page | What to do | What the demo shows |
+| --- | --- | --- |
+| **Home** | Use the bottom tabs to move between pages. In Desktop edit mode, Ctrl+click a navigation button. | The six analysis pages cover purchasing, production, stock, delivery and sales, with an executive summary. |
+| **Executive** | Read **Total Revenue**, **Total Profit** and **Profit Margin %** together. | Revenue of **45,101,709.83** generated **12,611,143.83** in profit. That leaves **27.96** in profit per 100 in net revenue. |
+| **Supplier** | Check **Avg Lead Time** and the **Detail** table by product. Return to Executive for **Supplier by Lead Time**. | Across **1,462** purchase orders, lead time averaged **9.60 days**. Arc Glass averaged **11.95 days** and Ion Parts **7.05**. Compare product mix before drawing conclusions about suppliers. |
+| **Production** | Compare **Quality Yield %** with **Production Efficiency**. Use the facility chart to see where volume is concentrated. | Of **114,257** units, **2,864** were defective. Efficiency was **97.49%** by unit. Yield was **96.93%** because it gives each production record equal weight. |
+| **Inventory** | Find **Echo Dry** in **Understock and Overstock Items**, then compare its stock with the thresholds in the lower chart. | One hub fell below safety stock even though the product total exceeded the combined reorder point. [See the breakdown](#why-echo-dry-needs-attention). |
+| **Shipment** | Compare the carrier bars, then check the channel breakdown. | **307 of 2,924** shipments were delayed. [Follow the three illustrated steps](#follow-a-shipment-delay-from-overview-to-detail) to see which carrier had the highest rate. |
+| **Sales** | Find the longest bar in **Total Profit** by product. Use the **Customer performance** table to compare revenue with margin. | **Arctic Twin** led product profit at **2,561,529.75**. A customer's margin measures profit per unit of revenue, so its ranking can differ from the revenue ranking. |
+
+## Why Echo Dry needs attention
+
+On **31 December 2025**, the Inventory page shows **283** Echo Dry units across three hubs. The combined reorder point was **240**. The product total alone hides a shortage.
+
+![Echo Dry stock by hub. North has 139 units, South has 31 and East has 113. Each has a safety level of 35 and a reorder point of 80.](docs/04-inventory.svg)
+
+**South Hub was four units below safety stock.** Check incoming orders and the cost of transferring stock from North Hub before placing a new order. The dashboard flags the exception at product level. The illustration breaks it down using the underlying records.
+
+To verify it, filter [inventory](demo_data/fact_inventory.csv) to `date_key = 731` and `product_id = 12`. Match the three facility IDs to [hub names](demo_data/dim_facility.csv). The [Understock measure](Measures.dax) checks each product and facility separately at the latest visible date. Across all products, **15** records were below their reorder point, but only **one** was below safety stock.
+
 ## Follow a shipment delay from overview to detail
 
 These three illustrations use the demo’s 2024–2025 records. The percentages below are calculated from the counts so you can compare groups of different sizes.
 
 ### 1. Find the overall delay rate
 
-Choose **Shipment** in the bottom tabs. Clear any filters and check the cards on the left. Of 2,924 shipments, 307 were delayed **(10.50%)**. Include the 14 in transit in the total.
+Choose **Shipment** in the bottom tabs. Clear any filters and check **Total Shipments** and **Delayed %** on the left. Hover over the delayed segment in the shipment ring for the count. Of 2,924 shipments, 307 were delayed **(10.50%)**. Include the 14 in transit in the total.
 
 ![Shipment tab highlighted with 2,924 total shipments, 2,603 delivered, 307 delayed and 14 in transit](docs/01-shipment.svg)
 
@@ -37,17 +61,9 @@ Select Trail’s blue bar and look at **Delivered and Delayed** by channel. Comp
 3. For the editable source, download the whole repository as a ZIP, extract it and open [Samsung.pbip](Samsung.pbip). Keep both Samsung project directories beside the file.
 4. Choose **Refresh now** and apply changes if prompted. Power Query reads embedded CSV content. No credentials, external services or folder parameters are needed.
 
-## Report guide
+### How the project fits together
 
-| Page | What to explore |
-| --- | --- |
-| Home | Navigate to an analysis page |
-| Executive | Compare revenue, profit, delivery status and inventory days |
-| Supplier | Check purchasing trends, lead times and quality |
-| Production | Compare plant output, yield and defect rates |
-| Inventory | Identify stock below safety levels or above reorder point plus safety stock |
-| Shipment | Compare carriers, shipping costs and delivery status |
-| Sales | Review customer margin, product profit and revenue growth |
+[Samsung.pbip](Samsung.pbip) opens the [report](Samsung.Report/), which defines the seven pages and their visuals. The [semantic model](Samsung.SemanticModel/) holds the data, relationships and calculations. Download the complete project to edit it. The small PBIP file alone only points to the report folder.
 
 The model links five fact tables to date, product, customer, facility and supplier dimensions through 16 relationships. Stock uses the last available snapshot. Monthly volume combines both years unless filtered. Growth uses the latest visible year. Delivered share includes every shipment in the denominator, including in-transit records. It does not measure punctuality.
 
