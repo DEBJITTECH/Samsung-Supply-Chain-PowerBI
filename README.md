@@ -6,18 +6,29 @@ Circuit is a fictional electronics business. This independent portfolio project 
 
 ![Circuit supply chain dashboard cover](Samsung.Report/StaticResources/RegisteredResources/Scene0.png)
 
-## Start with a business question
+## Follow a shipment delay from overview to detail
 
-Which carrier deserves a closer look? Open **Shipment** and compare the delayed counts with each carrier's total shipment volume.
+These three illustrations use the demo’s 2024–2025 records. The percentages below are calculated from the counts so you can compare groups of different sizes.
 
-| Carrier | Delayed | Shipments | Delayed share |
-| --- | ---: | ---: | ---: |
-| Trail | 102 | 704 | 14.49% |
-| Meridian | 89 | 711 | 12.52% |
-| Summit | 75 | 732 | 10.25% |
-| Arrow | 41 | 777 | 5.28% |
+### 1. Find the overall delay rate
 
-Trail has the highest share of delays despite handling the fewest shipments. Compare customer channels before drawing conclusions about performance. The generator deliberately varies delay probabilities by carrier.
+Choose **Shipment** in the bottom tabs. Clear any filters and check the cards on the left. Of 2,924 shipments, 307 were delayed **(10.50%)**. Include the 14 in transit in the total.
+
+![Shipment tab highlighted with 2,924 total shipments, 2,603 delivered, 307 delayed and 14 in transit](docs/01-shipment.svg)
+
+### 2. Identify the carrier with the highest rate
+
+In **Delivered and Delayed Shipments**, find Trail’s blue bar. Hover over it to see the delayed count. Divide that count by all shipments for the carrier, including those in transit. Trail had the fewest shipments and the highest delay rate, **14.49%**.
+
+![Delay rates by carrier. Trail 14.49%, Meridian 12.52%, Summit 10.25% and Arrow 5.28%](docs/02-carriers.svg)
+
+### 3. Check which channel needs attention
+
+Select Trail’s blue bar and look at **Delivered and Delayed** by channel. Compare the highlighted counts, then click the bar again to clear the selection. The chart below uses all Trail shipments in each channel as the denominator.
+
+![Trail delay rates. Retail 30 of 174, Online 37 of 267 and Direct 35 of 263](docs/03-channels.svg)
+
+**Online** had the most delays (37). **Retail** had the highest delay rate (17.24%). Start with Retail to investigate the chance of delay, or Online to review the largest number of delayed orders. The synthetic data varies delay probabilities by carrier, so this comparison alone cannot explain the cause.
 
 ## Run the report
 
